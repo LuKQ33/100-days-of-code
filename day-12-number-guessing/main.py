@@ -43,7 +43,15 @@ while not game_over:
     print(f"You have {lives} attempts")
     keep_guessing = True
     while keep_guessing:
-        user_guess = int(input("Type your guess: "))
+        while True:
+            user_guess = input("Type your guess: ")
+            if user_guess.isdigit():
+                user_guess = int(user_guess)
+                break
+            else:
+                print("Invalid input. Type a number")
+                continue
+
         lives = check_answer(user_guess, secret_number, lives)
         print(f"{lives} attempts left")
         if lives == 0:
