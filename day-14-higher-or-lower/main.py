@@ -10,20 +10,31 @@
 
 
 from game_data import data
+
 import random
-print(len(data))
+
+from art import logo
+
+print(logo)
 
 def get_random():
     pick = random.randrange(len(data))
     random_pick = data[pick]
     return random_pick
 
+def format_account(account):
+    name = account['name']
+    country = account['country']
+    description = account['description']
+    return f"{name}, a {description}, from {country}"
 
 first_pick = get_random()
 second_pick = get_random()
+
 while second_pick == first_pick:
     second_pick = get_random()
-print(f"Compare A : {first_pick} \n"
-      f"Against B: {second_pick}")
+print(f"Compare A: {format_account(first_pick)}")
+print("VS")
+print(f"Against B: {format_account(second_pick)}")
 
 score = 0
